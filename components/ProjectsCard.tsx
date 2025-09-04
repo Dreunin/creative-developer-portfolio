@@ -61,7 +61,7 @@ const ProjectsCard = ({
                   Array.from({ length: whitespace }, (_, i) => <div key={i} style={{ height: "1rem" }} />)
                 : null}
               <h3>{name}</h3>
-              <p className="description mt-3">{desc}</p>
+              <p className="description mt-3 whitespace-pre-line">{desc}</p>
               <p className="description mt-4">{experienceGained ? "Tags: " + experienceGained.join(", ") : ""}</p>
               {github ? (
                 <Button

@@ -336,12 +336,14 @@ export const games: ProjectType[] = [
   },
   {
     name: "Daily Grind: The Speedrun",
-    desc: "Join John as he tries to speedrun his workweek. Work efficiently, do your chores and do not get discouraged when life deals you rotten apples. Your workweek consists of five workdays. Each day, your loop consists of having to brush your teeth and go to work. After, you do the chores or try to relax (as fast as possible!).",
+    desc: "A game of minigames. Join John as he speedruns his workweek. Inspired by Warioware and McPixel. \nPlaced #366	in Narrative and #472 in Audio in the GMTK Game Jam 2025.",
     link: "https://blumbye.itch.io/daily-grind-the-speedrun",
     buttonText: "Play for Free on Itch",
-    gif: "./gifs/DailyGrind.gif",
+    link2: "https://youtu.be/7wzYWKhF90Q",
+    buttonText2: "Watch the Trailer",
+    gif: "./gifs/dailygrind.gif",
     newWindow: true,
-    role: "Developer, Game Designer, Sound Designer",
+    role: "Every",
     experienceGained: ["game jam", "game development", "sound design", "juice"],
   },
   {
