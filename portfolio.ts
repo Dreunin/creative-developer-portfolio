@@ -140,13 +140,17 @@ export const educationInfo: EducationType[] = [
     desc: "",
     grade: "Grade average 11.30",
     descBullets: [
-      "Computer Game Programming Fundamentals (DADIU)",
+      //"Computer Game Programming Fundamentals (DADIU)",
       "Computer Game Programming in a Production (DADIU)",
       "Computer vision",
       "Creating digital visual experiences",
       "Innovation in engineering",
       "Generative Methods for Computer Graphics",
       "Social Data Analysis and Visualization",
+      "Software development of web services",
+      "Social data analysis and visualization",
+      "Simulation in operations management",
+      "Generative methods for computer graphics",
     ],
   },
   {
@@ -161,7 +165,7 @@ export const educationInfo: EducationType[] = [
       "UX design prototyping",
       "Algorithms and Data Structures",
       "Concurrent programming",
-      //"Rendering",
+      "Rendering",
       "Introduction to machine learning and data mining",
       "Introduction to Artificial Intelligence",
       "Advanced engineering mathematics",
@@ -171,7 +175,7 @@ export const educationInfo: EducationType[] = [
       //"Computer science modelling",
       //"Image analysis",
       //"Discrete Mathematics",
-      //"Database systems",
+      "Database systems",
       //"Functional Programming",
       //"Computer systems",
       //"Translating spreadsheets into maintainable software",
@@ -181,29 +185,44 @@ export const educationInfo: EducationType[] = [
 
 export const experience: ExperienceType[] = [
   {
+    role: "Teaching assistant",
+    company: "DTU (Department of Engineering Technology and Didactics)",
+    companyLogo: "/img/icons/common/DTU red.png",
+    date: "Jan 2023 - Present",
+    desc: "Assist in teaching the course by preparing and conducting exercises, grading assignments, and providing feedback to students. Is also responsible for the Project Game.",
+    descBullets: [
+      '"10/10 teaching assistant. Great guidance and thorough help with understanding. And on top of that, pleasant to work with." [Translated from Danish]',
+      '"Helpful and answered all the questions we had. Professional and skilled." [Translated from Danish]',
+      '"Victor did everything in his power for all groups. Great feedback, great answers to questions along the way, great energy. [...] Absolutely no constructive criticism, only praise from me!" [Translated from Danish]',
+      '"Victor was a great teaching assistant and available to provide guidance and support. (Even though he was not my designated teaching assistant). I thank you for your guidance and support."',
+      '"Very friendly and approachable, and was very helpful especially with feedback about the final report."',
+    ],
+  },
+  {
     role: "Lead Programmer",
     company: "DADIU (Danish Academy of Digital, Interactive Entertainment)",
     companyLogo: "/img/icons/common/DADIU Black Grayscale.png",
-    date: "August 2024 - January 2024",
+    date: "Aug 2024 - January 2024",
     desc: "A cross-disciplanary production with numerous Danish universities where we, as a team of 14, produced 2 full games.",
+    descBullets: [
+      'Was Invited on P1 K-live radio to talk about "End Transmission?"',
+      "Was brought back the following year to do a alumni talk on team programming and making creative games",
+    ],
   },
   {
     role: "Student assistant",
     company: "INNO-CCUS",
     companyLogo: "/img/icons/common/INNO-CCUS.png",
-    date: "Aug 2024 - Present",
-    desc: "Excel automation, Python app development, Wordpress website development, and more. I've been working on a variety of projects related to web, Excel and event planning.",
+    date: "Jan 2024 - Aug 2025",
+    desc: "I worked on a variety of projects related to web, Excel and event planning (Excel, Python, Wordpress)",
   },
   {
-    role: "Teaching assistant",
-    company: "DTU (Department of Engineering Technology and Didactics)",
-    companyLogo: "/img/icons/common/DTU red.png",
-    date: "Jan 2023 - Present",
-    desc: "Assist in teaching the course by preparing and conducting exercises, grading assignments, and providing feedback to students.",
-    // descBullets: [
-    // 	"Lorem ipsum dolor sit amet, consdfgectetur adipiscing elit",
-    // 	"Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-    // ],
+    role: "Academic Employee",
+    company: "INNO-CCUS",
+    companyLogo: "/img/icons/common/INNO-CCUS.png",
+    date: "Aug 2025 - Present",
+    desc: "Excel automation (overviews and data collection), Python app development (data visualisation and data processing), and Wordpress website development (post-launch support and new features)",
+    descBullets: ['Internally refered to as the "Excel Master"'],
   },
 ];
 
@@ -314,8 +333,13 @@ export const games: ProjectType[] = [
     newWindow: true,
     role: "Developer",
     whitespace: 2,
-    images: ["./projects/MidnightSnack/Splash.jpg", "./projects/MidnightSnack/Icon.png"],
-    imagesText: ["Splash screen", "Icon"],
+    images: [
+      "./MidnightSnack/Splash.jpg",
+      //"./MidnightSnack/Icon.png",
+      "./MidnightSnack/Chef.png",
+      "./MidnightSnack/Concept.jpg",
+    ],
+    imagesText: ["Splash screen", "Chef", "Concept"],
     roleDescription:
       'The game was developed by a team of three at DTU for the excellent "Creating Digital Visual Experiences" course. ' +
       "We all worked on game design, and after defining the core gameplay loop, we seperated into the roles of developer (me), artist and environment designer. " +
@@ -333,6 +357,14 @@ export const games: ProjectType[] = [
     roleDescription:
       "I was one of two developers in a group with two artists and a game designer. The strict time limit of 48 hours for the Nordic Game Jam 2024, meant that we had to quickly define the game and get started on working. It was the first time where I felt behind as a programmer, since the game designer and artists filled so many of the roles that I have previously had to do myself. However, our excellent teamwork meant that we succeeded in staying ahead of the time limit and finished with a decent game. I spearheaded the 2D, physics-based platformer part of the game and only handled UI elements of the surprising point-and-click twist at the end.",
     experienceGained: ["2D", "platformer", "game development"],
+    images: [
+      "./ToothPick/Room.png",
+      "./ToothPick/Sneak.png",
+      "./ToothPick/Wake.png",
+      "./ToothPick/Fall.png",
+      "./ToothPick/Credits.png",
+    ],
+    imagesText: ["Credits", "Falling", "Sneaking", "Waking", "Room"],
   },
   {
     name: "Daily Grind: The Speedrun",
