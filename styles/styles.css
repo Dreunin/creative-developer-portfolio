@@ -5,3 +5,17 @@ body > div:first-child {
 .description {
   white-space: pre-line;
 }
+
+.mt-4.row img {
+  width: 200px; /* Or your desired width */
+  height: 200px; /* Or your desired height */
+  object-fit: contain; /* Changed from cover to contain */
+  display: block; /* Still needed for margin: auto */
+  margin: 0 auto; /* To center the image */
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
