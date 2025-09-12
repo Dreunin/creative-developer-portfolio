@@ -56,13 +56,15 @@ const ProjectDetails = () => {
                     {images && Array.isArray(images) && (
                       <Row className="mt-4">
                         {images.map((img, index) => (
-                          <Col md="4" className="mb-3" key={index}>
-                            <img
-                              src={img}
-                              alt={`${imagesText ? imagesText[index] : ""}`}
-                              className="img-fluid rounded shadow"
-                            />
-                          </Col>
+                          <div className="mb-3 col-md-4" key={index}>
+                            <div className="image-container">
+                              <img
+                                src={img}
+                                className="img-fluid rounded shadow"
+                                alt={imagesText ? imagesText[index] : ""}
+                              />
+                            </div>
+                          </div>
                         ))}
                       </Row>
                     )}
