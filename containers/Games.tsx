@@ -20,7 +20,7 @@ const Games = () => {
                 <h4 className="display-3 text-info">Games</h4>
               </div>
             </div>
-            <Row className="row-grid align-items-center">
+            <Row className="row-grid align-items-stretch">
               {games.map((data, i) => {
                 return <ProjectsCard key={i} {...data} />;
               })}
