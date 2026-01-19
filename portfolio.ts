@@ -136,7 +136,7 @@ export const educationInfo: EducationType[] = [
   {
     schoolName: "Danish Technical University (DTU)",
     subHeader: "Master of Science in Computer Science (Human-Centered AI)",
-    duration: "January 2024 - June 2026 (Ongoing)",
+    duration: "January 2024 - August 2026 (Ongoing)",
     desc: "",
     grade: "Grade average 11.30",
     descBullets: [
@@ -151,6 +151,8 @@ export const educationInfo: EducationType[] = [
       "Social data analysis and visualization",
       "Simulation in operations management",
       "Generative methods for computer graphics",
+      "State-of-the-Art in Dialogue and Quest Systems",
+      "Management and Organisation",
     ],
   },
   {
@@ -181,6 +183,33 @@ export const educationInfo: EducationType[] = [
       //"Translating spreadsheets into maintainable software",
     ],
   },
+  {
+    // Humanistic, English Bachelor KU copenhagen
+    schoolName: "University of Copenhagen (KU)",
+    subHeader: "Bachelor of Arts in English",
+    duration: "August 2015 - June 2021",
+    desc: "",
+    grade: "Grade average 8.65",
+    descBullets: [
+      "Written Communication",
+      //"Text Analysis",
+      //"Introduction to Literature in English before 1800",
+      //"History of the English-Speaking World 1",
+      "Grammar and perspectives on languages 1",
+      "Phonetics",
+      "History of the English-Speaking World 2 and Literature in English after 1800",
+      "Grammar and Perspectives on Languages 2",
+      //"Translation Introduction",
+      "Translation Danish-English",
+      "Translation English-Danish",
+      "Theory of Knowledge",
+      //"Sport and Exercise Culture",
+      //"From Basic Ballgames to Specific Ballgames",
+      "From Basic Movements to Dance",
+      "Learning in Physical Education",
+      "Functional Anatomy, Muscle- and Neurophysiology"
+    ]
+  }
 ];
 
 export const experience: ExperienceType[] = [
