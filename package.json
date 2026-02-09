@@ -6,6 +6,9 @@
   "repository": "https://github.com/s204475/creative-developer-portfolio",
   "author": "Victor G. H. Rasmussen",
   "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
