@@ -35,10 +35,15 @@ body > div:first-child {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 1rem 0.85rem 2rem;
-  border: 1px solid rgba(17, 24, 39, 0.08);
+  border: 1px solid rgba(251, 99, 64, 0.28);
   border-radius: 0.8rem;
-  background: linear-gradient(110deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 255, 255, 0.95) 60%);
-  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.06);
+  background: linear-gradient(
+    110deg,
+    rgba(248, 68, 28, 0.1) 0%,
+    rgba(209, 49, 13, 0.3) 50%,
+    rgba(255, 255, 255, 0.98) 100%
+  );
+  box-shadow: 0 8px 22px rgba(251, 99, 64, 0.12);
 }
 
 .proficiency-item::before {
@@ -48,7 +53,7 @@ body > div:first-child {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: #f4b400;
+  background: var(--warning);
 }
 
 .proficiency-stack {
