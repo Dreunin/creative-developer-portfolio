@@ -126,14 +126,15 @@ type StackType = {
 
 
 export const SkillBars: StackType[] = [
-  { Stack: "Programming (C#, c, Python, Java and more)" },
+  { Stack: "Programming (C#, c, Python, Java, TypeScript...)" },
   { Stack: "Full Unity Pipeline" },
   { Stack: "Video Editing (HitFilm, Premiere Pro)" },
   { Stack: "Project Management (ClickUp, Notion, Miro)" },
   { Stack: "Design Prototyping (Figma)" },
   //{ Stack: "Maple", progressPercentage: "75", description: "Proficient" },
   { Stack: "Photoshop" },
-  { Stack: "Frontend" },
+  { Stack: "Frontend (TanStack, React, Tailwind, CodeMirror)" },
+  { Stack: "Backend (ElysiaJS, Better Auth, PostgreSQL, Drizzle)" },
   { Stack: "Godot" },
   { Stack: "Blender" },
 ];
