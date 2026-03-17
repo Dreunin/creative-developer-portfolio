@@ -19,3 +19,58 @@ body > div:first-child {
   height: 100%;
   object-fit: cover;
 }
+
+.proficiency-list {
+  list-style: none;
+  margin-top: 1.25rem;
+  padding-left: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.proficiency-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 0.85rem 1.2rem;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 0.8rem;
+  background: linear-gradient(110deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 255, 255, 0.95) 60%);
+  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.06);
+}
+
+.proficiency-item::before {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #f4b400;
+}
+
+.proficiency-stack {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.proficiency-level {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a4f01;
+  background: rgba(244, 180, 0, 0.18);
+  border: 1px solid rgba(244, 180, 0, 0.35);
+  border-radius: 9999px;
+  padding: 0.2rem 0.65rem;
+}
+
+@media (max-width: 576px) {
+  .proficiency-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

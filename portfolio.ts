@@ -119,17 +119,23 @@ export const skillsSection: SkillsSectionType = {
   ],
 };
 
-export const SkillBars: SkillBarsType[] = [
-  { Stack: "Programming (C#, c, Python, Java and more)", progressPercentage: "90", description: "Expert" },
-  { Stack: "Full Unity Pipeline", progressPercentage: "90", description: "Expert" },
-  { Stack: "Video Editing (HitFilm, Premiere Pro)", progressPercentage: "85", description: "Advanced" },
-  { Stack: "Project Management (ClickUp, Notion, Miro)", progressPercentage: "80", description: "Advanced" },
-  { Stack: "Design Prototyping (Figma)", progressPercentage: "80", description: "Advanced" },
+// Define stacktype
+type StackType = {
+  Stack: string;
+};
+
+
+export const SkillBars: StackType[] = [
+  { Stack: "Programming (C#, c, Python, Java and more)" },
+  { Stack: "Full Unity Pipeline" },
+  { Stack: "Video Editing (HitFilm, Premiere Pro)" },
+  { Stack: "Project Management (ClickUp, Notion, Miro)" },
+  { Stack: "Design Prototyping (Figma)" },
   //{ Stack: "Maple", progressPercentage: "75", description: "Proficient" },
-  { Stack: "Photoshop", progressPercentage: "70", description: "Proficient" },
-  { Stack: "Frontend", progressPercentage: "65", description: "Proficient" },
-  { Stack: "Godot", progressPercentage: "60", description: "Intermediate" },
-  { Stack: "Blender", progressPercentage: "50", description: "Intermediate" },
+  { Stack: "Photoshop" },
+  { Stack: "Frontend" },
+  { Stack: "Godot" },
+  { Stack: "Blender" },
 ];
 
 export const educationInfo: EducationType[] = [
