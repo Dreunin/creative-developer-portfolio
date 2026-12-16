@@ -1,0 +1,4 @@
+[install]
+# Only install package versions that have been public for at least 3 days (in seconds).
+# Gives the registry time to catch malicious releases before they reach this repo.
+minimumReleaseAge = 259200
