@@ -1,0 +1,13 @@
+/*
+ * Theme overrides for your site.
+ * Every token is defined in packages/ui/src/styles/globals.css; set any of them here.
+ * Colours can be any CSS colour (hex, rgb, oklch, ...).
+ */
+:root {
+  --brand-from: #fb6340;
+  --brand-to: #fbb140;
+  --brand-angle: 35deg;
+
+  /* To use a custom font, add it with @font-face (files go in public/fonts) and set it here: */
+  /* --typeface-display: "My Display Font", var(--typeface-heading); */
+}

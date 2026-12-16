@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source "../../../../apps/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens.
+ * Override any of these in your content's theme.css to restyle the site
+ * without touching the components.
+ */
+:root {
+  /* Brand gradient, used for highlighted sections and accents */
+  --brand-from: #fb6340;
+  --brand-to: #fbb140;
+  --brand-angle: 35deg;
+  --brand-foreground: #ffffff;
+
+  /* Typefaces */
+  --typeface-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typeface-heading: var(--typeface-sans);
+  --typeface-display: var(--typeface-heading);
+  --typeface-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Text and accent colours */
+  --heading: #32325d;
+  --info: #11cdef;
+  --success: #2dce89;
+
+  /* shadcn/ui tokens */
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #525f7f;
+  --card: #ffffff;
+  --card-foreground: #525f7f;
+  --popover: #ffffff;
+  --popover-foreground: #525f7f;
+  --primary: #5e72e4;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f5f7;
+  --secondary-foreground: #32325d;
+  --muted: #f6f9fc;
+  --muted-foreground: #8898aa;
+  --accent: #f6f9fc;
+  --accent-foreground: #32325d;
+  --destructive: #f5365c;
+  --border: #e9ecef;
+  --input: #dee2e6;
+  --ring: #5e72e4;
+}
+
+.dark {
+  --heading: oklch(0.985 0 0);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--typeface-sans);
+  --font-heading: var(--typeface-heading);
+  --font-display: var(--typeface-display);
+  --font-mono: var(--typeface-mono);
+
+  --color-brand-from: var(--brand-from);
+  --color-brand-to: var(--brand-to);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-heading: var(--heading);
+  --color-info: var(--info);
+  --color-success: var(--success);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* Gradient background in the brand colours */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(var(--brand-angle), var(--brand-from), var(--brand-to));
+}
+
+/* Gradient-filled text in the brand colours */
+@utility text-brand-gradient {
+  background-image: linear-gradient(var(--brand-angle), var(--brand-from), var(--brand-to));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Centred page-width container with side gutters */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance text-heading;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      @apply scroll-auto;
+    }
+  }
+}
