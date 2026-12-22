@@ -1,9 +1,15 @@
 import { useEffect, useReducer } from "react";
 import * as z from "zod/mini";
-import { type Figure, figureIds, nextFigure } from "~/lib/figures";
+import { type Figure, isFigure, nextFigure } from "~/lib/figures";
 import { giftColorIds, giftSizeIds, type Wrapping } from "~/lib/gifts";
 
-const playerSchema = z.object({ id: z.string(), name: z.string(), figure: z.enum(figureIds) });
+const playerSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  figure: z.string(),
+  /** The player's own image, shown instead of the figure: a link, or a small data URL made from a file */
+  image: z.optional(z.string()),
+});
 /** `owner` is a player id, or null while the gift lies in the middle of the table. */
 const giftSchema = z.object({
   id: z.string(),
@@ -20,7 +26,7 @@ export type Game = z.infer<typeof gameSchema>;
 
 export type GameAction =
   | { type: "addPlayers"; players: { id: string; name: string }[] }
-  | { type: "updatePlayer"; id: string; name?: string; figure?: Figure }
+  | { type: "updatePlayer"; id: string; name?: string; figure?: Figure; image?: string }
   | { type: "removePlayer"; id: string }
   | { type: "addGifts"; gifts: Gift[] }
   | { type: "moveGift"; id: string; owner: Owner }
@@ -46,7 +52,13 @@ function reducer(game: Game, action: GameAction): Game {
         ...game,
         players: game.players.map(player =>
           player.id === action.id
-            ? { ...player, name: action.name ?? player.name, figure: action.figure ?? player.figure }
+            ? {
+                ...player,
+                name: action.name ?? player.name,
+                figure: action.figure ?? player.figure,
+                // Choosing a figure replaces the player's own image.
+                image: action.figure ? undefined : (action.image ?? player.image),
+              }
             : player
         ),
       };
@@ -83,7 +95,15 @@ const storageKey = "gift-exchange";
 
 function loadGame(): Game {
   try {
-    return gameSchema.parse(JSON.parse(localStorage.getItem(storageKey) ?? ""));
+    const game = gameSchema.parse(JSON.parse(localStorage.getItem(storageKey) ?? ""));
+    // Figures can be deleted from the app after a game was saved. Those players get a new one.
+    const taken = game.players.map(player => player.figure).filter(isFigure);
+    for (const player of game.players) {
+      if (isFigure(player.figure)) continue;
+      player.figure = nextFigure(taken);
+      taken.push(player.figure);
+    }
+    return game;
   } catch {
     // Nothing saved yet, storage is blocked, or the saved game is from an incompatible version.
     return emptyGame;
