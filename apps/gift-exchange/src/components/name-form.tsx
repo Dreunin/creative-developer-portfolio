@@ -28,7 +28,7 @@ export function NameForm({ onAdd, className }: NameFormProps) {
         autoFocus
         autoComplete="off"
         aria-label="Navn"
-        placeholder="Fx Mor, Far, Søren"
+        placeholder="Fx Victor, John John, Karma"
         className="h-9 bg-background text-base"
         value={value}
         onChange={event => setValue(event.target.value)}

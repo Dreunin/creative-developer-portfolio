@@ -53,7 +53,7 @@ export function WrappingBar(props: WrappingBarProps) {
             Læg i midten
           </Button>
           <Button size="lg" variant="outline" onClick={onAddToEveryone}>
-            Giv alle en gave
+            GIV ALLE EN PAKKE! (JUHU!)
           </Button>
         </div>
       </div>

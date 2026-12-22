@@ -1,7 +1,9 @@
 import { useDroppable } from "@dnd-kit/core";
 import { PlusIcon, UserMinusIcon } from "lucide-react";
 import { useId } from "react";
+import { CustomImageForm } from "~/components/custom-image-form";
 import { Gift } from "~/components/gift";
+import { PlayerImage } from "~/components/player-image";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
@@ -71,10 +73,8 @@ function PlayerMenu({ player, side, dispatch }: Pick<SeatProps, "player" | "side
         className="flex min-w-0 grow items-center gap-1.5 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring"
         title="Ret navn og figur"
       >
-        <img
-          src={figureUrl(player.figure)}
-          alt=""
-          draggable={false}
+        <PlayerImage
+          player={player}
           className={cn("size-12 shrink-0 sm:size-14", side === "top" ? "-mt-5" : "-mb-5")}
         />
         <span
@@ -101,9 +101,9 @@ function PlayerMenu({ player, side, dispatch }: Pick<SeatProps, "player" | "side
         </div>
         <ToggleGroup
           aria-label="Figur"
-          className="grid grid-cols-6"
+          className="grid max-h-56 grid-cols-6 overflow-y-auto p-1"
           spacing={1}
-          value={[player.figure]}
+          value={player.image ? [] : [player.figure]}
           onValueChange={([figure]) =>
             figure && dispatch({ type: "updatePlayer", id: player.id, figure: figure as Figure })
           }
@@ -114,16 +114,17 @@ function PlayerMenu({ player, side, dispatch }: Pick<SeatProps, "player" | "side
               value={figure}
               aria-label={figureLabel(figure)}
               title={figureLabel(figure)}
-              className="size-10 min-w-0 p-1 aria-pressed:bg-secondary aria-pressed:ring-2 aria-pressed:ring-primary"
+              className="size-9 min-w-0 p-1 aria-pressed:bg-secondary aria-pressed:ring-2 aria-pressed:ring-primary"
             >
               <img src={figureUrl(figure)} alt="" />
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
+        <CustomImageForm onChange={image => dispatch({ type: "updatePlayer", id: player.id, image })} />
         <div className="grid gap-1.5">
           <Button variant="destructive" onClick={() => dispatch({ type: "removePlayer", id: player.id })}>
             <UserMinusIcon />
-            Fjern fra bordet
+            Kick denne person fra bordet {">"}:)  
           </Button>
           <p className="text-xs text-muted-foreground">Eventuelle gaver bliver lagt i midten.</p>
         </div>
