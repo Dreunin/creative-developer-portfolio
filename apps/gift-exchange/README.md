@@ -9,8 +9,9 @@ Everything runs in the browser. There is no server, and the game is saved in `lo
 
 ```sh
 bun install
-bun run dev      # http://localhost:3001
-bun run build    # static site in dist/
+bun run dev          # http://localhost:3001
+bun run build        # static site in dist/
+bun run build:site   # builds straight into the portfolio's public/pakkeleg/
 ```
 
 ## Host it
@@ -38,5 +39,11 @@ The app follows the conventions on `feat/new-site-look`, so the folder can stay 
 
 - Gifts and figures: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT)
 - Fonts: Caprasimo and Figtree (SIL OFL 1.1), self-hosted through Fontsource
+
+`src/assets/emotes/` holds our own emotes, cut out of screenshots. They are **not** covered by the free licences above, and
+some of them show real people. Leave the folder out of anything that is shared as a template.
+
+Players can also use their own image, from a link or a file. Links are saved as links and loaded from the other site, and
+files are shrunk and kept in the browser. Neither becomes part of this app.
 
 The licence texts are in `public/licenses.txt` and ship with the site.

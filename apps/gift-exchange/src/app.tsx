@@ -17,7 +17,7 @@ import { NameForm } from "~/components/name-form";
 import { Seat } from "~/components/seat";
 import { TableMenu } from "~/components/table-menu";
 import { WrappingBar, wrappingBarId } from "~/components/wrapping-bar";
-import { figureUrl } from "~/lib/figures";
+import { figureIds, figureUrl } from "~/lib/figures";
 import { createId, type Gift, type Owner, type Player, useGame } from "~/lib/game";
 import { giftWidth, type Wrapping, type WrappingChoice, wrap } from "~/lib/gifts";
 
@@ -165,13 +165,16 @@ function Welcome({ onAdd }: { onAdd: (names: string[]) => void }) {
     <main className="flex min-h-dvh flex-col items-center justify-center bg-cloth-weave p-4">
       <div className="w-full max-w-lg rounded-sm bg-card px-6 pb-8 shadow-[0_3px_0_rgb(0_0_0/0.25)] sm:px-10">
         <div className="-mt-8 mb-4 flex justify-center gap-1" aria-hidden="true">
-          <img src={figureUrl("fox")} alt="" className="size-18" />
-          <img src={figureUrl("santa-claus")} alt="" className="size-18" />
-          <img src={figureUrl("penguin")} alt="" className="size-18" />
+          {figureIds.slice(0, 3).map(figure => (
+            <img key={figure} src={figureUrl(figure)} alt="" className="size-18 object-contain" />
+          ))}
         </div>
         <h1 className="text-center font-display text-5xl text-heading">Pakkeleg</h1>
         <p className="mt-3 mb-6 text-center text-pretty">
-          Hvem sidder ved bordet? Skriv navnene, så er I klar til at lægge gaver frem.
+          Hvem spiller med? 😎👉👉
+          <p>
+          Nye personer kan tilføjes senere.
+          </p>
         </p>
         <NameForm onAdd={onAdd} />
       </div>
