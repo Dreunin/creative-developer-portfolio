@@ -22,3 +22,15 @@ export function GiftArt({ color, ...props }: ComponentProps<"svg"> & { color: Gi
     </svg>
   );
 }
+
+/** The gift's number as a small tag on its corner. The parent must be `relative` and a `@container`. */
+export function GiftNumber({ number }: { number: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute -right-1 -bottom-1 flex h-[1.6em] min-w-[1.6em] items-center justify-center rounded-full border border-heading bg-white px-[0.3em] font-bold text-[clamp(10px,24cqw,18px)] text-heading leading-none tabular-nums"
+    >
+      {number}
+    </span>
+  );
+}
