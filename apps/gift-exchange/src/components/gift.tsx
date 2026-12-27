@@ -1,7 +1,7 @@
 import { useDraggable } from "@dnd-kit/core";
 import { Trash2Icon } from "lucide-react";
 import { useId } from "react";
-import { GiftArt } from "~/components/gift-art";
+import { GiftArt, GiftNumber } from "~/components/gift-art";
 import { Button } from "~/components/ui/button";
 import { Label } from "~/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "~/components/ui/native-select";
@@ -31,18 +31,19 @@ export function Gift({ gift, players, scale, dispatch }: GiftProps) {
     <Popover>
       <PopoverTrigger
         ref={setNodeRef}
-        aria-label={`${describeGift(gift)}, ${owner ? `hos ${owner.name}` : "i midten"}`}
+        aria-label={`Nr. ${gift.number}: ${describeGift(gift)}, ${owner ? `hos ${owner.name}` : "i midten"}`}
         style={{ width: giftWidth(gift.size, scale) }}
         className={cn(
-          "motion-safe:animate-land cursor-grab touch-none rounded-sm outline-none select-none focus-visible:ring-3 focus-visible:ring-ring",
+          "@container relative motion-safe:animate-land cursor-grab touch-none rounded-sm outline-none select-none focus-visible:ring-3 focus-visible:ring-ring",
           isDragging && "opacity-25"
         )}
         {...listeners}
       >
         <GiftArt color={gift.color} className="block w-full drop-shadow-[0_2px_1px_rgb(21_56_43/0.3)]" />
+        <GiftNumber number={gift.number} />
       </PopoverTrigger>
       <PopoverContent className="w-auto max-w-[calc(100vw-1rem)] gap-3 p-3">
-        <PopoverTitle>{owner ? `Gave hos ${owner.name}` : "Gave i midten"}</PopoverTitle>
+        <PopoverTitle>{`Gave nr. ${gift.number} ${owner ? `hos ${owner.name}` : "i midten"}`}</PopoverTitle>
         <div className="flex items-center gap-2">
           <Label htmlFor={ownerSelectId}>Flyt til</Label>
           <NativeSelect

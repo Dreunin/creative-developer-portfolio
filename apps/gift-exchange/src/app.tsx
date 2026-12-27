@@ -11,7 +11,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { useState } from "react";
-import { GiftArt } from "~/components/gift-art";
+import { GiftArt, GiftNumber } from "~/components/gift-art";
 import { Middle } from "~/components/middle";
 import { NameForm } from "~/components/name-form";
 import { Seat } from "~/components/seat";
@@ -66,7 +66,7 @@ export function App() {
   function addGifts(owners: Owner[]) {
     let wrapping = next;
     const gifts = owners.map(owner => {
-      const gift: Gift = { id: createId(), owner, ...wrapping };
+      const gift = { id: createId(), owner, ...wrapping };
       wrapping = wrap(choice, wrapping);
       return gift;
     });
@@ -147,11 +147,10 @@ export function App() {
       </div>
       <DragOverlay dropAnimation={null}>
         {inHand && (
-          <GiftArt
-            color={inHand.color}
-            style={{ width: giftWidth(inHand.size) }}
-            className="mx-auto rotate-6 cursor-grabbing drop-shadow-[0_10px_6px_rgb(0_0_0/0.35)]"
-          />
+          <div style={{ width: giftWidth(inHand.size) }} className="@container relative mx-auto rotate-6 cursor-grabbing">
+            <GiftArt color={inHand.color} className="block w-full drop-shadow-[0_10px_6px_rgb(0_0_0/0.35)]" />
+            {dragged?.gift && <GiftNumber number={dragged.gift.number} />}
+          </div>
         )}
       </DragOverlay>
     </DndContext>

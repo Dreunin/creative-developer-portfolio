@@ -13,11 +13,17 @@ const playerSchema = z.object({
 /** `owner` is a player id, or null while the gift lies in the middle of the table. */
 const giftSchema = z.object({
   id: z.string(),
+  /** Unique on the table, counted from 1. A removed gift's number is reused by the next new gift. */
+  number: z.int().check(z.positive()),
   owner: z.nullable(z.string()),
   color: z.enum(giftColorIds),
   size: z.enum(giftSizeIds),
 });
 const gameSchema = z.object({ players: z.array(playerSchema), gifts: z.array(giftSchema) });
+/** Games saved before gifts had numbers. Those gifts get one when the game is loaded. */
+const savedGameSchema = z.extend(gameSchema, {
+  gifts: z.array(z.extend(giftSchema, { number: z.optional(giftSchema.shape.number) })),
+});
 
 export type Player = z.infer<typeof playerSchema>;
 export type Gift = z.infer<typeof giftSchema>;
@@ -28,7 +34,7 @@ export type GameAction =
   | { type: "addPlayers"; players: { id: string; name: string }[] }
   | { type: "updatePlayer"; id: string; name?: string; figure?: Figure; image?: string }
   | { type: "removePlayer"; id: string }
-  | { type: "addGifts"; gifts: Gift[] }
+  | { type: "addGifts"; gifts: Omit<Gift, "number">[] }
   | { type: "moveGift"; id: string; owner: Owner }
   | { type: "rewrapGift"; id: string; wrapping: Partial<Wrapping> }
   | { type: "removeGift"; id: string }
@@ -37,6 +43,18 @@ export type GameAction =
   | { type: "reset" };
 
 const emptyGame: Game = { players: [], gifts: [] };
+
+/** Gives every gift without a number the lowest one that is free. */
+function numberGifts(gifts: (Omit<Gift, "number"> & { number?: number })[]): Gift[] {
+  const taken = new Set(gifts.map(gift => gift.number));
+  let free = 1;
+  return gifts.map(gift => {
+    if (gift.number !== undefined) return { ...gift, number: gift.number };
+    while (taken.has(free)) free += 1;
+    taken.add(free);
+    return { ...gift, number: free };
+  });
+}
 
 function reducer(game: Game, action: GameAction): Game {
   switch (action.type) {
@@ -68,7 +86,7 @@ function reducer(game: Game, action: GameAction): Game {
         gifts: game.gifts.map(gift => (gift.owner === action.id ? { ...gift, owner: null } : gift)),
       };
     case "addGifts":
-      return { ...game, gifts: [...game.gifts, ...action.gifts] };
+      return { ...game, gifts: numberGifts([...game.gifts, ...action.gifts]) };
     case "moveGift": {
       const gift = game.gifts.find(other => other.id === action.id);
       if (!gift || gift.owner === action.owner) return game;
@@ -95,7 +113,7 @@ const storageKey = "gift-exchange";
 
 function loadGame(): Game {
   try {
-    const game = gameSchema.parse(JSON.parse(localStorage.getItem(storageKey) ?? ""));
+    const game = savedGameSchema.parse(JSON.parse(localStorage.getItem(storageKey) ?? ""));
     // Figures can be deleted from the app after a game was saved. Those players get a new one.
     const taken = game.players.map(player => player.figure).filter(isFigure);
     for (const player of game.players) {
@@ -103,7 +121,7 @@ function loadGame(): Game {
       player.figure = nextFigure(taken);
       taken.push(player.figure);
     }
-    return game;
+    return { ...game, gifts: numberGifts(game.gifts) };
   } catch {
     // Nothing saved yet, storage is blocked, or the saved game is from an incompatible version.
     return emptyGame;
